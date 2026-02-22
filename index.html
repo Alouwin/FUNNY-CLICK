@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌽 Double Corny Joke Machine 🌽</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, #ff9a9e, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 25px;
+    border-radius: 20px;
+    width: 350px;
+    min-height: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.joke-btn { background: #4ecdc4; color: white; }
+
+p {
+    margin-top: 15px;
+    min-height: 60px;
+}
+
+.counter {
+    font-size: 13px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1> Corny Joke Machine </h1>
+
+<div class="wrapper">
+
+    <!-- First Joke Box -->
+    <div class="box">
+        <h2>😂 Classic Corny Jokes</h2>
+        <button class="joke-btn" onclick="generateJoke1()">Tell Joke</button>
+        <p id="joke1"></p>
+        <p class="counter" id="counter1">Jokes told: 0</p>
+    </div>
+
+    <!-- Second Joke Box -->
+    <div class="box">
+        <h2>🤣 Extra Funny Jokes</h2>
+        <button class="joke-btn" onclick="generateJoke2()">Tell Joke</button>
+        <p id="joke2"></p>
+        <p class="counter" id="counter2">Jokes told: 0</p>
+    </div>
+
+</div>
+
+<script>
+let count1 = 0;
+let count2 = 0;
+
+const jokes1 = [
+    "Ano ang binibigay ng doktor sa ibong may sakit? TWEETMENT! 😂",
+    "Ano'ng gamot sa sugat ng baboy? OINKMENT! 🤣",
+    "Ano ang paboritong subject ng ahas? HISS-tory! 😆"
+];
+
+const jokes2 = [
+    "Bakit malungkot ang calculator? Kasi lagi siyang used. 😂",
+    "Anong tawag sa isdang mahilig mag-rap? FISH-beat! 🎤🤣",
+    "Bakit hindi naglalakad ang relo? Kasi may TIME limit! ⏰😆"
+];
+
+function generateJoke1() {
+    const random = jokes1[Math.floor(Math.random() * jokes1.length)];
+    document.getElementById("joke1").innerText = random;
+    count1++;
+    document.getElementById("counter1").innerText = "Jokes told: " + count1;
+}
+
+function generateJoke2() {
+    const random = jokes2[Math.floor(Math.random() * jokes2.length)];
+    document.getElementById("joke2").innerText = random;
+    count2++;
+    document.getElementById("counter2").innerText = "Jokes told: " + count2;
+}
+</script>
+
+</body>
+</html>
